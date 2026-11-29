@@ -10,7 +10,7 @@ import {
 import { buildProfileContext } from "@/lib/buildProfileContext";
 import { SYSTEM_PROMPT, buildPrompt } from "@/lib/profilePrompt";
 
-export const maxDuration = 30; 
+export const maxDuration = 100; 
 
 const LOGIN_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
@@ -53,7 +53,6 @@ export async function POST(req: Request) {
     maxOutputTokens: 1500,
     abortSignal: req.signal,
     providerOptions: {
-      // check which values your installed SDK version accepts
       google: { thinkingConfig: { thinkingLevel: "low" } },
     },
     onError: ({ error }) => console.error("Profile analysis stream error:", error),
