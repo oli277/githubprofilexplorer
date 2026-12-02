@@ -1,5 +1,3 @@
-import { streamText } from "ai";
-import { google } from "@ai-sdk/google";
 import { unstable_cache } from "next/cache";
 import type { User, Repo } from "@/lib/types";
 import {
@@ -10,14 +8,17 @@ import {
 } from "@/lib/getQueryParams";
 import { buildProfileContext } from "@/lib/buildProfileContext";
 import { SYSTEM_PROMPT, buildPrompt } from "@/lib/profilePrompt";
+import { generateAiSummary, type SummaryResult } from "@/lib/generateAiSummary";
+import { buildFallbackSummary } from "@/lib/fallbackSummary";
 
-export const maxDuration = 300;
+export const maxDuration = 120;
 
 const LOGIN_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+const MAX_BODY_CHARS = 10_000;
+const SUMMARY_TTL_SECONDS =
+  process.env.NODE_ENV === "development" ? 60 : 60 * 60 * 24;
 
-const SUMMARY_ERROR_SENTINEL =
-  "\n\n[SUMMARY_ERROR] The summary could not be completed. Please try again.";
-
+const SUMMARY_CACHE_VERSION = "v1";
 
 const getCachedUser = unstable_cache(
   async (login: string) =>
@@ -41,24 +42,18 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error(`Timed out after ${ms}ms`)),
-      ms,
-    );
+    timer = setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms);
   });
 
   return Promise.race([promise, timeout]).finally(() => {
     if (timer) clearTimeout(timer);
-  }) as Promise<T>;
+  });
 }
 
 const RATE_WINDOW_MS = 60_000;
-const RATE_MAX = 10;
+const RATE_MAX = 20;
 
-const rateBuckets = new Map<
-  string,
-  { count: number; resetAt: number }
->();
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(ip: string) {
   const now = Date.now();
@@ -85,6 +80,31 @@ function checkRateLimit(ip: string) {
 
   bucket.count += 1;
   return { ok: true as const };
+}
+
+const inFlight = new Map<string, Promise<SummaryResult>>();
+
+function getAiSummary(
+  login: string,
+  user: User,
+  repos: Repo[],
+): Promise<SummaryResult> {
+  const running = inFlight.get(login);
+  if (running) return running;
+
+  const cached = unstable_cache(
+    () =>
+      generateAiSummary({
+        system: SYSTEM_PROMPT,
+        prompt: buildPrompt(buildProfileContext(user, repos)),
+      }),
+    ["profile-ai-summary", SUMMARY_CACHE_VERSION, login],
+    { revalidate: SUMMARY_TTL_SECONDS },
+  );
+
+  const promise = cached().finally(() => inFlight.delete(login));
+  inFlight.set(login, promise);
+  return promise;
 }
 
 export async function POST(req: Request) {
@@ -114,27 +134,30 @@ export async function POST(req: Request) {
     return jsonError(415, "Expected application/json.");
   }
 
-  const contentLength = Number(req.headers.get("content-length") ?? 0);
-  if (contentLength > 10_000) {
+  const raw = await req.text().catch(() => "");
+  if (raw.length > MAX_BODY_CHARS) {
     return jsonError(413, "Request body too large.");
   }
 
-  const body = await req.json().catch(() => null);
-  const login = body?.login;
+  let body: unknown = null;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+  }
 
-  if (typeof login !== "string" || !LOGIN_RE.test(login)) {
+  const loginInput = (body as { login?: unknown } | null)?.login;
+  if (typeof loginInput !== "string" || !LOGIN_RE.test(loginInput)) {
     return jsonError(400, "Invalid GitHub username.");
   }
 
+  const login = loginInput.toLowerCase();
   let user: User | null;
   let repos: Repo[];
 
   try {
-    user = await getCachedUser(login);
+    user = await withTimeout(getCachedUser(login), 15_000);
 
-    repos = user
-      ? await withTimeout(getCachedRepos(login), 20_000)
-      : [];
+    repos = user ? await withTimeout(getCachedRepos(login), 20_000) : [];
   } catch (error) {
     console.error("GitHub fetch failed:", error);
     return jsonError(
@@ -151,59 +174,28 @@ export async function POST(req: Request) {
     return jsonError(422, "This user has no public repositories to analyze.");
   }
 
-  const result = streamText({
+  let text: string;
+  let source: string;
 
-    model: google("gemini-3.5-flash"),
-    system: SYSTEM_PROMPT,
-    prompt: buildPrompt(buildProfileContext(user, repos)),
-    maxOutputTokens: 3000,
-    maxRetries: 2,
-    abortSignal: req.signal,
-    providerOptions: {
-      google: {
-        thinkingConfig: {
-          thinkingLevel: "low",
-        },
-      },
-    },
-    onError: ({ error }) => {
-      console.error("Profile analysis stream error:", error);
-    },
-  });
+  try {
+    const result = await getAiSummary(login, user, repos);
+    text = result.text;
+    source = result.model;
+  } catch (error) {
+    console.error(
+      "[summary] every AI model failed, sending the built-in summary:",
+      error,
+    );
+    text = buildFallbackSummary(user, repos);
+    source = "fallback";
+  }
 
-  const encoder = new TextEncoder();
-
-  const stream = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      try {
-        for await (const chunk of result.textStream) {
-          controller.enqueue(encoder.encode(chunk));
-        }
-      } catch (error) {
-        console.error("Profile analysis stream failed:", error);
-
-        if (!req.signal.aborted) {
-          try {
-            controller.enqueue(
-              encoder.encode(SUMMARY_ERROR_SENTINEL),
-            );
-          } catch {
-          }
-        }
-      } finally {
-        try {
-          controller.close();
-        } catch {
-        }
-      }
-    },
-  });
-
-  return new Response(stream, {
+  return new Response(text, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
+      "X-Summary-Source": source,
     },
   });
 }

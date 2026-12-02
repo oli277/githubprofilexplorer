@@ -221,7 +221,7 @@ export async function getUserRepos(login: string): Promise<GithubRepo[]> {
           Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
         }),
       },
-      next: { revalidate: 3600 }, // user repos change slowly
+      next: { revalidate: 3600 },
     }
   );
   if (!res.ok) {
