@@ -17,7 +17,7 @@ type LooseRepo = {
   archived?: boolean;
   pushed_at?: string | null;
 };
-
+ 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function plural(count: number, one: string, many: string) {

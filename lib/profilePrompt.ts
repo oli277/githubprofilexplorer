@@ -14,4 +14,4 @@ Sections: Overview, Technical focus, Notable work, Activity. Omit any section wi
 
 export function buildPrompt(context: ProfileContext): string {
   return `<profile_data>\n${JSON.stringify(context, null, 2)}\n</profile_data>`;
-}
+} 

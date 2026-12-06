@@ -10,7 +10,7 @@ import { buildProfileContext } from "@/lib/buildProfileContext";
 import { SYSTEM_PROMPT, buildPrompt } from "@/lib/profilePrompt";
 import { generateAiSummary, type SummaryResult } from "@/lib/generateAiSummary";
 import { buildFallbackSummary } from "@/lib/fallbackSummary";
-
+ 
 export const maxDuration = 120;
 
 const LOGIN_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
@@ -26,7 +26,7 @@ const getCachedUser = unstable_cache(
   ["github-profile-user"],
   { revalidate: 300 },
 );
-
+ 
 const getCachedRepos = unstable_cache(
   async (login: string) =>
     fetchAllRepos({ reposUrl: getRepoUrl({ query: login }) }),

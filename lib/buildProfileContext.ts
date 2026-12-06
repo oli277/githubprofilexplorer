@@ -15,7 +15,7 @@ function topN(items: (string | null | undefined)[], n: number): string[] {
 }
 
 const time = (iso: string | null | undefined) => Date.parse(iso ?? "") || 0;
-
+ 
 export function buildProfileContext(user: User, repos: Repo[]): ProfileContext {
   const now = Date.now();
   const originals = repos.filter((r) => !r.fork);
@@ -36,7 +36,6 @@ export function buildProfileContext(user: User, repos: Repo[]): ProfileContext {
       forks: repos.length - originals.length,
       archived: repos.filter((r) => r.archived).length,
     },
-    // originals only, so forks don't skew the picture
     topLanguages: topN(originals.map((r) => r.language), 5),
     topTopics: topN(originals.flatMap((r) => r.topics ?? []), 8),
     daysSinceLastPush: lastPush ? Math.floor((now - lastPush) / DAY_MS) : null,
