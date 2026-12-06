@@ -41,14 +41,22 @@ export default function UserView({ user }: { user: User }) {
     <article className="group relative mx-auto mt-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
       <div className=" h-28 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
 
+    <div className="absolute right-4 top-4 flex flex-col items-end gap-2">
       <Link
-        href={`/ai-summary/${user.login}`}
-        className="absolute right-4 top-4 inline-flex -translate-y-1 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-indigo-600 opacity-0 shadow-md ring-1 ring-black/5 transition duration-200 hover:bg-white hover:text-indigo-700 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 active:scale-95 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"
-      >
+    href={`/ai-summary/${user.login}`}
+    className="inline-flex -translate-y-1 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-indigo-600 opacity-0 shadow-md ring-1 ring-black/5 transition duration-200 hover:bg-white hover:text-indigo-700 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 active:scale-95 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"
+  >
+    AI summary?
+  </Link>
 
-        AI summary?
-      </Link>
-
+  <Link
+    href={`/notes/${user.login}`}
+    className="inline-flex -translate-y-1 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-semibold text-indigo-600 opacity-0 shadow-md ring-1 ring-black/5 transition duration-200 hover:bg-white hover:text-indigo-700 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 active:scale-95 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"
+  >
+    Add notes?
+  </Link>
+      </div>
+      
       <div className="px-6 pb-6">
         <div className="-mt-14 flex flex-col items-center gap-4 sm:flex-row sm:items-end">
           <Image

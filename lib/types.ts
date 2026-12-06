@@ -54,3 +54,10 @@ export type ProfileContext = {
     language: string | null;
   }[];
 };
+
+export type Note = {
+  id: string,
+  title: string,
+  content?: string,
+  saved: boolean
+}

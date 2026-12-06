@@ -1,66 +1,54 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-zinc-950 px-6 py-24 sm:py-32 lg:px-8">
-      
-      
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-          <div className="h-[40rem] w-[40rem] rounded-full bg-indigo-500/10 blur-[100px]" />
-        </div>
-        <div className="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3">
-          <div className="h-[30rem] w-[30rem] rounded-full bg-emerald-500/10 blur-[100px]" />
-        </div>
+    <main className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-6">
+      {/* Soft background glow */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/20 blur-3xl" />
       </div>
 
-    
-      <div className="mx-auto max-w-2xl text-center z-10">
-        
-      
-        <h1 className="text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-indigo-400 via-purple-400 to-emerald-400 sm:text-[12rem]">
+      <div className="mx-auto max-w-xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">
+          Error 404
+        </p>
+
+        <h1 className="mt-4 bg-gradient-to-b from-gray-900 to-gray-500 bg-clip-text text-[8rem] font-extrabold leading-none text-transparent sm:text-[10rem]">
           404
         </h1>
-     
-        <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+
+        <h2 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
           Page not found
         </h2>
-        
-        <p className="mt-6 text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-          Sorry, we couldn’t find the page you’re looking for. It might have been moved, deleted, or perhaps it never existed.
+
+        <p className="mt-4 text-base text-gray-600">
+          Sorry, we couldn&apos;t find the page you&apos;re looking for. 
         </p>
-        
-        <div className="mt-10 flex items-center justify-center gap-x-6">
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="group relative inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-zinc-950 transition-all duration-200 hover:bg-zinc-200 hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           >
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              width="16" 
-              height="16" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="2.5" 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              className="transition-transform duration-200 group-hover:-translate-x-1"
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              className="h-4 w-4"
             >
-              <path d="m15 18-6-6 6-6"/>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"
+              />
             </svg>
-            Return Home
+            Back to home
           </Link>
-          
-          <Link
-            href="/contact"
-            className="text-sm font-semibold leading-6 text-zinc-400 transition-colors hover:text-white"
-          >
-            Contact Support <span aria-hidden="true">→</span>
-          </Link>
-        </div>
 
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
