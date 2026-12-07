@@ -27,21 +27,30 @@ export type AggregateNote = {
 export type NoteMinAggregateOutputType = {
   id: string | null
   title: string | null
+  slug: string | null
   content: string | null
+  updatedAt: Date | null
+  createdAt: Date | null
   saved: boolean | null
 }
 
 export type NoteMaxAggregateOutputType = {
   id: string | null
   title: string | null
+  slug: string | null
   content: string | null
+  updatedAt: Date | null
+  createdAt: Date | null
   saved: boolean | null
 }
 
 export type NoteCountAggregateOutputType = {
   id: number
   title: number
+  slug: number
   content: number
+  updatedAt: number
+  createdAt: number
   saved: number
   _all: number
 }
@@ -50,21 +59,30 @@ export type NoteCountAggregateOutputType = {
 export type NoteMinAggregateInputType = {
   id?: true
   title?: true
+  slug?: true
   content?: true
+  updatedAt?: true
+  createdAt?: true
   saved?: true
 }
 
 export type NoteMaxAggregateInputType = {
   id?: true
   title?: true
+  slug?: true
   content?: true
+  updatedAt?: true
+  createdAt?: true
   saved?: true
 }
 
 export type NoteCountAggregateInputType = {
   id?: true
   title?: true
+  slug?: true
   content?: true
+  updatedAt?: true
+  createdAt?: true
   saved?: true
   _all?: true
 }
@@ -144,7 +162,10 @@ export type NoteGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type NoteGroupByOutputType = {
   id: string
   title: string
+  slug: string
   content: string | null
+  updatedAt: Date
+  createdAt: Date
   saved: boolean
   _count: NoteCountAggregateOutputType | null
   _min: NoteMinAggregateOutputType | null
@@ -172,31 +193,43 @@ export type NoteWhereInput = {
   NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   id?: Prisma.StringFilter<"Note"> | string
   title?: Prisma.StringFilter<"Note"> | string
+  slug?: Prisma.StringFilter<"Note"> | string
   content?: Prisma.StringNullableFilter<"Note"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
+  createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   saved?: Prisma.BoolFilter<"Note"> | boolean
 }
 
 export type NoteOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   content?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   saved?: Prisma.SortOrder
 }
 
 export type NoteWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  slug?: string
   AND?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   OR?: Prisma.NoteWhereInput[]
   NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   title?: Prisma.StringFilter<"Note"> | string
   content?: Prisma.StringNullableFilter<"Note"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
+  createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   saved?: Prisma.BoolFilter<"Note"> | boolean
-}, "id">
+}, "id" | "slug">
 
 export type NoteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   content?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   saved?: Prisma.SortOrder
   _count?: Prisma.NoteCountOrderByAggregateInput
   _max?: Prisma.NoteMaxOrderByAggregateInput
@@ -209,77 +242,110 @@ export type NoteScalarWhereWithAggregatesInput = {
   NOT?: Prisma.NoteScalarWhereWithAggregatesInput | Prisma.NoteScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Note"> | string
   title?: Prisma.StringWithAggregatesFilter<"Note"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Note"> | string
   content?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
   saved?: Prisma.BoolWithAggregatesFilter<"Note"> | boolean
 }
 
 export type NoteCreateInput = {
   id?: string
   title: string
+  slug: string
   content?: string | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
   saved?: boolean
 }
 
 export type NoteUncheckedCreateInput = {
   id?: string
   title: string
+  slug: string
   content?: string | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
   saved?: boolean
 }
 
 export type NoteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   saved?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type NoteUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   saved?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type NoteCreateManyInput = {
   id?: string
   title: string
+  slug: string
   content?: string | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
   saved?: boolean
 }
 
 export type NoteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   saved?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type NoteUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   saved?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type NoteCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   saved?: Prisma.SortOrder
 }
 
 export type NoteMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   saved?: Prisma.SortOrder
 }
 
 export type NoteMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   saved?: Prisma.SortOrder
 }
 
@@ -291,6 +357,10 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
@@ -300,32 +370,44 @@ export type BoolFieldUpdateOperationsInput = {
 export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  slug?: boolean
   content?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
   saved?: boolean
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  slug?: boolean
   content?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
   saved?: boolean
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  slug?: boolean
   content?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
   saved?: boolean
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectScalar = {
   id?: boolean
   title?: boolean
+  slug?: boolean
   content?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
   saved?: boolean
 }
 
-export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "content" | "saved", ExtArgs["result"]["note"]>
+export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "content" | "updatedAt" | "createdAt" | "saved", ExtArgs["result"]["note"]>
 
 export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Note"
@@ -333,7 +415,10 @@ export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
+    slug: string
     content: string | null
+    updatedAt: Date
+    createdAt: Date
     saved: boolean
   }, ExtArgs["result"]["note"]>
   composites: {}
@@ -760,7 +845,10 @@ export interface Prisma__NoteClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface NoteFieldRefs {
   readonly id: Prisma.FieldRef<"Note", 'String'>
   readonly title: Prisma.FieldRef<"Note", 'String'>
+  readonly slug: Prisma.FieldRef<"Note", 'String'>
   readonly content: Prisma.FieldRef<"Note", 'String'>
+  readonly updatedAt: Prisma.FieldRef<"Note", 'DateTime'>
+  readonly createdAt: Prisma.FieldRef<"Note", 'DateTime'>
   readonly saved: Prisma.FieldRef<"Note", 'Boolean'>
 }
     

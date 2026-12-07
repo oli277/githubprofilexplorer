@@ -73,7 +73,10 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const NoteScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  slug: 'slug',
   content: 'content',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt',
   saved: 'saved'
 } as const
 

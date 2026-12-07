@@ -1,4 +1,4 @@
-import { POST } from "@/lib/dbFunctions";
+import { AddNote } from "@/lib/dbFunctions";
 import { revalidatePath } from "next/cache";
 
 export default async function UserNotes({
@@ -14,7 +14,7 @@ export default async function UserNotes({
     const title = formData.get("title") as string;
     const content = formData.get("content") as string;
 
-    await POST({ title, content });
+    await AddNote({ title, content });
     revalidatePath(`/notes/${login}`);
   }
 
@@ -75,7 +75,7 @@ export default async function UserNotes({
             type="submit"
             className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:shadow active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30 disabled:opacity-60"
           >
-            Submit
+            Add Note
           </button>
         </form>
       </div>

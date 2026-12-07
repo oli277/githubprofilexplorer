@@ -1,7 +1,8 @@
-import { GET } from "@/lib/dbFunctions";
+import { GetNotes } from "@/lib/dbFunctions";
+import Link from "next/link";
 
 export default async function NotesPage() {
-  const notes = await GET();
+  const notes = await GetNotes();
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 px-4 py-12 sm:px-6 lg:px-8">
@@ -30,7 +31,8 @@ export default async function NotesPage() {
         ) : (
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {notes.map((note) => (
-              <li
+              <Link key={note.id} href={`/notes/note/${note.slug}`}>
+                 <li
                 key={note.id}
                 className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg"
               >
@@ -42,6 +44,8 @@ export default async function NotesPage() {
                   {note.content}
                 </p>
               </li>
+              </Link>
+             
             ))}
           </ul>
         )}
