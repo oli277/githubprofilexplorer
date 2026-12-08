@@ -14,10 +14,10 @@ export default async function UserNotes({
     const title = formData.get("title") as string;
     const content = formData.get("content") as string;
 
-    await AddNote({ title, content });
+    await AddNote({ title, content, login });
     revalidatePath(`/notes/${login}`);
   }
-
+ 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-4 py-12">
       <div className="mx-auto w-full max-w-xl">

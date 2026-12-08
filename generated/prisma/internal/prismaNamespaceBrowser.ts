@@ -74,6 +74,7 @@ export const NoteScalarFieldEnum = {
   id: 'id',
   title: 'title',
   slug: 'slug',
+  user: 'user',
   content: 'content',
   updatedAt: 'updatedAt',
   createdAt: 'createdAt',
