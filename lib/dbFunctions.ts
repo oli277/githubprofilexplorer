@@ -1,5 +1,6 @@
 import prisma from "./prisma";
 import { cleanQuery } from "./getQueryParams";
+import { equal } from "assert";
 
 export async function GetNotes(query?: string) {
   if (query) {
@@ -19,6 +20,37 @@ export async function GetNotes(query?: string) {
   }
 
   const notes = await prisma.note.findMany();
+  return notes;
+}
+
+export async function GetNotesforUser(login: string, search?: string) {
+  login = cleanQuery({ query: login });
+  if (search) {
+    search = cleanQuery({ query: search });
+    const notes = await prisma.note.findMany({
+      where: {
+        AND: [
+          { user: { equals: login } },
+          {
+            OR: [
+              { title: { contains: search } },
+              { content: { contains: search } },
+              { slug: { contains: search } },
+            ],
+          },
+        ],
+      },
+    });
+
+    return notes
+  }
+
+  const notes = await prisma.note.findMany({
+    where: {
+      user: { equals: login },
+    },
+  });
+
   return notes;
 }
 
