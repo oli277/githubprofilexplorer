@@ -1,6 +1,9 @@
 import { GetNotes } from "@/lib/dbFunctions";
 import Link from "next/link";
 import SearchBar from "@/app/components/SearchBar";
+import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server'
+import { redirect } from "next/navigation";
+
 
 export default async function NotesPage({
   searchParams,
@@ -9,7 +12,16 @@ export default async function NotesPage({
 }) {
   const { search } = await searchParams;
 
-  const notes = await GetNotes(search);
+  const { isAuthenticated, getUser} = getKindeServerSession()
+  const user = await getUser()
+
+  if(!(await isAuthenticated())){
+    redirect("/api/auth/login")
+  }
+
+  const notes = await GetNotes(search, user?.id);
+
+  
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 px-4 py-12 sm:px-6 lg:px-8">

@@ -48,6 +48,7 @@ function ActiveNavList({ onNavigate }: { onNavigate: () => void }) {
 }
 
 export default function SideBar() {
+
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 

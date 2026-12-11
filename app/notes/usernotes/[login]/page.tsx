@@ -1,6 +1,8 @@
 import { GetNotesforUser } from "@/lib/dbFunctions";
 import Link from "next/link";
 import SearchBar from "@/app/components/SearchBar";
+import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server'
+import { redirect } from "next/navigation";
 
 export default async function NotesforUser({
   params,
@@ -11,6 +13,12 @@ export default async function NotesforUser({
 }) {
   const { login } = await params;
   const { search } = await searchParams;
+
+  const { isAuthenticated } = getKindeServerSession()
+
+  if(!(await isAuthenticated())){
+    redirect("/api/auth/login")
+  }
 
   const notes = await GetNotesforUser(login, search);
 

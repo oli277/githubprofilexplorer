@@ -1,5 +1,7 @@
 import { AddNote } from "@/lib/dbFunctions";
 import { revalidatePath } from "next/cache";
+import { getKindeServerSession } from "@kinde-oss/kinde-auth-nextjs/server";
+import { redirect } from "next/navigation";
 
 export default async function UserNotes({
   params,
@@ -8,16 +10,26 @@ export default async function UserNotes({
 }) {
   const { login } = await params;
 
+  const { isAuthenticated, getUser } = getKindeServerSession();
+  const user = await getUser();
+  const userId = user?.id;
+
+  if (!(await isAuthenticated())) {
+    redirect("/api/auth/login");
+  }
+
   async function handleCreateNote(formData: FormData) {
     "use server";
 
     const title = formData.get("title") as string;
     const content = formData.get("content") as string;
 
-    await AddNote({ title, content, login });
+    if (!userId) return;
+
+    await AddNote({ title, content, login, userId });
     revalidatePath(`/notes/${login}`);
   }
- 
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-4 py-12">
       <div className="mx-auto w-full max-w-xl">

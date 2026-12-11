@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import DeleteNoteButton from "@/app/components/DeleteNoteButton";
+import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server'
 
 export default async function NotePage({
   params,
@@ -10,6 +11,12 @@ export default async function NotePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  const { isAuthenticated} = getKindeServerSession()
+
+  if(!(await isAuthenticated())){
+    redirect("/api/auth/login")
+  }
 
   const NoteToDisplay = await GetNoteBySlug({ slug });
   if (!NoteToDisplay) notFound();

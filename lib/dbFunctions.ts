@@ -1,29 +1,39 @@
 import prisma from "./prisma";
 import { cleanQuery } from "./getQueryParams";
-import { equal } from "assert";
 
-export async function GetNotes(query?: string) {
+
+export async function GetNotes(query?: string, userId?: string) {
   if (query) {
     query = cleanQuery({ query });
 
     const notes = await prisma.note.findMany({
       where: {
-        OR: [
+        AND: [
+          {authorId: {equals: userId}},
+          {
+            OR: [
           { title: { contains: query } },
           { content: { contains: query } },
           { user: { contains: query } },
           { slug: { contains: query } },
         ],
+          }
+        ]
+        
       },
     });
     return notes;
   }
 
-  const notes = await prisma.note.findMany();
+  const notes = await prisma.note.findMany({
+    where: {
+      authorId: {equals: userId}
+    }
+  });
   return notes;
 }
 
-export async function GetNotesforUser(login: string, search?: string) {
+export async function GetNotesforUser(login: string, search?: string, userId?: string) {
   login = cleanQuery({ query: login });
   if (search) {
     search = cleanQuery({ query: search });
@@ -31,6 +41,7 @@ export async function GetNotesforUser(login: string, search?: string) {
       where: {
         AND: [
           { user: { equals: login } },
+          {authorId: {equals: userId}},
           {
             OR: [
               { title: { contains: search } },
@@ -47,7 +58,11 @@ export async function GetNotesforUser(login: string, search?: string) {
 
   const notes = await prisma.note.findMany({
     where: {
-      user: { equals: login },
+      AND: [
+        {authorId: {equals: userId}},
+      {user: { equals: login }},
+      ]
+      
     },
   });
 
@@ -67,10 +82,12 @@ export async function AddNote({
   title,
   content,
   login,
+  userId
 }: {
   title: string;
   content: string;
   login: string;
+  userId: string;
 }) {
   const newNote = await prisma.note.create({
     data: {
@@ -78,6 +95,7 @@ export async function AddNote({
       slug: creatSlug({ title }),
       user: login,
       content,
+      authorId: userId
     },
   });
 

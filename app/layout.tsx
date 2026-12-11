@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SideBar from "./components/SideBar";
+import Navbar from "./components/NavBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GitHub profile explorer",
-  description: "GitHub Profile explorer",
+  title: "GitScout",
+  description: "GitHub Profile explorer with AI features for recuiters",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Navbar/>
         <SideBar />
         <main>{children}</main>
       </body>
