@@ -18,16 +18,17 @@ export const metadata: Metadata = {
   description: "GitHub Profile explorer",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SideBar/>
-        {children}
-        </body>
+        <SideBar />
+        <main>{children}</main>
+      </body>
     </html>
   );
 }

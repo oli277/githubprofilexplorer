@@ -51,7 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Note: 'Note'
+  Note: 'Note',
+  User: 'User'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -78,10 +79,24 @@ export const NoteScalarFieldEnum = {
   content: 'content',
   updatedAt: 'updatedAt',
   createdAt: 'createdAt',
-  saved: 'saved'
+  saved: 'saved',
+  authorId: 'authorId'
 } as const
 
 export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof NoteScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  vercelId: 'vercelId',
+  name: 'name',
+  email: 'email',
+  image: 'image',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
 export const SortOrder = {
